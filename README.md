@@ -23,7 +23,7 @@ A full-stack AI customer support chat app, built as a take-home challenge for **
 **Extras**
 - Automatic fallback across several free models when one is rate-limited.
 - **Demo mode**: if no API key is set, the app still runs and replies with a canned message.
-- 22 API tests (Vitest + Supertest + in-memory MongoDB).
+- 30 tests (Vitest + Supertest + in-memory MongoDB), a **stress test** and an **AI quality eval**. See [Testing, stress test and eval](#testing-stress-test-and-eval).
 - Responsive layout with a slide-over sidebar on mobile.
 
 ## Tech stack
@@ -78,7 +78,9 @@ Need a quick local MongoDB? Run `docker run -d -p 27017:27017 mongo:7`.
 | Location | Command | What it does |
 | --- | --- | --- |
 | `server/` | `npm run dev` | API with hot reload (tsx) |
-| `server/` | `npm test` | API test suite |
+| `server/` | `npm test` | API and AI-client test suite |
+| `server/` | `npm run loadtest` | Stress test (see `server/loadtest/README.md`) |
+| `server/` | `npm run eval` | AI quality eval against a running server (see `server/evals/README.md`) |
 | `server/` | `npm run build && npm start` | Production build |
 | `client/` | `npm run dev` | Vite dev server |
 | `client/` | `npm run build` | Typecheck + production build |
@@ -135,6 +137,16 @@ Every endpoint returns JSON. Errors look like `{ "error": "message" }`.
 | `GET` | `/health` | | Health check |
 
 In Docker and on Vercel, the browser calls these under `/api/*` on the same origin, and the proxy strips the prefix.
+
+## Testing, stress test and eval
+
+| Layer | What it checks | Result |
+| --- | --- | --- |
+| **Tests** (`npm test`) | 22 API tests (auth, protected routes, rate limits, chat, history window, AI failure, deletion, cross-user isolation) plus 8 tests for the OpenRouter fallback, retry, truncation and daily-quota handling | 30/30 passing |
+| **Stress test** ([`server/loadtest`](server/loadtest/README.md)) | Throughput and latency per endpoint, server responsiveness during bcrypt load, 100 concurrent user journeys with leak checks, rate-limiter accuracy | `/chat/send` 2,932 req/s at p50 16 ms; 0 errors; 0 cross-user leaks |
+| **Eval** ([`server/evals`](server/evals/README.md)) | 28 graded support conversations: knowledge accuracy, escalation, guardrails (guarantees, off-topic, prompt injection), multi-turn context, Hindi, conciseness | 27/28 on run 1 once the grader was fixed; 12/12 on run 2 before the free daily quota ran out |
+
+The stress test and eval each found real problems, now fixed. They're written up in those two READMEs.
 
 ## Design decisions
 
