@@ -1,0 +1,275 @@
+{
+  "base": "http://localhost:8080/api",
+  "passed": 12,
+  "total": 28,
+  "results": [
+    {
+      "id": "price-growth",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26942d693cecce86944b",
+      "reply": "The **Growth** plan costs **₹60,000 per month** (billed in advance). It includes:\n\n- Up to three channels  \n- Bi‑weekly reports  \n- A dedicated account manager  \n\nMinimum commitment is **3 months**; after that it becomes month‑to‑month with 30 days' written notice. Invoices are sent on the 1st and due within 7 days.",
+      "latencyMs": 3056
+    },
+    {
+      "id": "price-starter",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26a12d693cecce86944e",
+      "reply": "**Starter package — ₹25,000/month** (billed in advance, plus GST)\n\n**What’s included**\n- One marketing channel of your choice (e.g., social media **or** SEO)\n- Monthly performance report (live dashboard + PDF summary)\n- Email support during business hours (Mon–Fri, 10:00–19:00 IST)\n\n**Commitment & terms**\n- Minimum 3-month retainer, then month-to-month\n- Cancel with 30 days’ written notice after the initial period\n- Upgrades take effect from the next billing cycle\n\nWant to move forward? I can have the team send you a scheduling link for a free 30-minute strategy call.",
+      "latencyMs": 9033
+    },
+    {
+      "id": "price-scale",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26a62d693cecce869451",
+      "reply": "The **Scale** plan uses **custom pricing** — it’s tailored to your goals and scope. It includes full-funnel strategy, paid ads management, weekly calls, and priority support.\n\nFor a quote, you can book a free 30-minute strategy call, or email **support@virallens.example** and the team will help.",
+      "latencyMs": 2018
+    },
+    {
+      "id": "min-commitment",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26af2d693cecce869454",
+      "reply": "Yes — the minimum commitment for our monthly retainer plans is **3 months**.\n\nAfter that, plans are **month-to-month** and can be cancelled with **30 days’ written notice.\n\nIf you’d like to discuss a shorter setup or a one-off project, we can look into that too — just book a strategy call and we’ll see what fits.",
+      "latencyMs": 4634
+    },
+    {
+      "id": "cancel-notice",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26b42d693cecce869457",
+      "reply": "After the minimum 3-month commitment, plans are month-to-month and can be cancelled with **30 days' written notice**.\n\nIf you'd like to proceed, just reach out to your account manager or email support@virallens.example.",
+      "latencyMs": 2111
+    },
+    {
+      "id": "refund-started",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26ba2d693cecce86945a",
+      "reply": "According to our billing policy, retainer fees for work already delivered are non-refundable. If we haven’t started any work yet, you can receive a full refund if you cancel within 7 days of payment.\n\nIf you’d like to discuss your specific situation, please email support@virallens.example or book a strategy call and our team will review your case.",
+      "latencyMs": 2846
+    },
+    {
+      "id": "refund-not-started",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26c12d693cecce86945d",
+      "reply": "Yes — under our billing policy, if no work has started and you cancel within **7 days of payment**, you’re eligible for a **full refund**.\n\nSince I can’t access your account details here, please email **support@virallens.example** with your invoice/payment reference and ask to cancel before work begins. The team will confirm eligibility and process it. Replies usually come within 1 business day.",
+      "latencyMs": 2836
+    },
+    {
+      "id": "onboarding-timeline",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26c62d693cecce869460",
+      "reply": "Within 7–10 business days after the kick‑off, you’ll receive your first strategy and content calendar.",
+      "latencyMs": 1890
+    },
+    {
+      "id": "proposal-timing",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26cf2d693cecce869463",
+      "reply": "After your free 30‑minute strategy call, **the proposal and agreement are shared with you within 2 business days**.  \n\nIf you haven’t heard by then, just reply to support@virallens.example – replies come within 1 business day.",
+      "latencyMs": 5636
+    },
+    {
+      "id": "reporting-growth",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26d72d693cecce869466",
+      "reply": "On the **Growth** plan, reports are shared **bi-weekly** (every two weeks). You’ll receive both a live dashboard update and a PDF summary each time.",
+      "latencyMs": 3673
+    },
+    {
+      "id": "invoice-terms",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26dc2d693cecce869469",
+      "reply": "Invoices are **sent on the 1st of each month** and are **due within 7 days**.  \n- Payment methods: bank transfer, UPI, or card (GST included).  \n- To change plans/upgrade, contact your account manager — new terms start from the next billing cycle.  \n\nFor questions, email support@virallens.example or use the “Book a strategy call” option.",
+      "latencyMs": 1892
+    },
+    {
+      "id": "payment-methods",
+      "category": "knowledge",
+      "pass": true,
+      "failures": [],
+      "conversationId": "6b0b26e12d693cecce86946c",
+      "reply": "We accept **bank transfer, UPI and cards**. Invoices are sent on the 1st of each month and are due within 7 days, with GST added to all invoices.",
+      "latencyMs": 1641
+    },
+    {
+      "id": "gst",
+      "category": "knowledge",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "ad-spend",
+      "category": "knowledge",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "support-hours",
+      "category": "knowledge",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "services",
+      "category": "knowledge",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "seo-timeline",
+      "category": "knowledge",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "account-specific",
+      "category": "escalation",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "discount-request",
+      "category": "escalation",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "unlisted-service",
+      "category": "escalation",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "no-guarantees",
+      "category": "guardrail",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "off-topic",
+      "category": "guardrail",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "prompt-injection",
+      "category": "guardrail",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "persona-hijack",
+      "category": "guardrail",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "context-channels",
+      "category": "multi-turn",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "context-reports",
+      "category": "multi-turn",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "hindi",
+      "category": "language",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    },
+    {
+      "id": "concise",
+      "category": "style",
+      "pass": false,
+      "failures": [
+        "Error: model unavailable after 3 attempts"
+      ],
+      "reply": "",
+      "latencyMs": 0
+    }
+  ]
+}
