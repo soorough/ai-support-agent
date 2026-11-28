@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Virallens Assist — AI customer support demo" />
     <title>Virallens Assist</title>
+    <script>
+      // Apply a saved theme before first paint to avoid a flash.
+      try {
+        const t = localStorage.getItem("va.theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

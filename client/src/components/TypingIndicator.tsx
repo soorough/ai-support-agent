@@ -1,18 +1,22 @@
+import { useEffect, useState } from "react";
 import { BrandMark } from "./Brand";
 
+const PHRASES = ["Thinking", "Checking the Virallens playbook", "Putting it together"];
+
+/** Shown while waiting for the model: the lens "focuses" and a shimmering label gently changes. */
 export function TypingIndicator() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => Math.min(n + 1, PHRASES.length - 1)), 2600);
+    return () => clearInterval(t);
+  }, []);
+
   return (
-    <div className="flex items-end gap-3" role="status" aria-label="Assistant is typing">
-      <BrandMark className="h-7 w-7 shrink-0" />
-      <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-white px-4 py-3.5 shadow-sm ring-1 ring-slate-200">
-        {[0, 150, 300].map((delay) => (
-          <span
-            key={delay}
-            className="h-2 w-2 animate-bounce rounded-full bg-slate-400"
-            style={{ animationDelay: `${delay}ms` }}
-          />
-        ))}
-      </div>
+    <div className="animate-fade-up flex items-center gap-4" role="status" aria-live="polite">
+      <BrandMark className="h-5 w-5 shrink-0 text-ink" state="focusing" />
+      <span key={i} className="animate-fade-up text-shimmer font-serif text-[16px] italic">
+        {PHRASES[i]}…
+      </span>
     </div>
   );
 }

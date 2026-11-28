@@ -1,23 +1,32 @@
-export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
+/**
+ * The Virallens "lens": a ring with an off-centre marigold focal point.
+ * `state` animates it — "settle" on first paint, "focusing" while the assistant thinks.
+ */
+export function BrandMark({
+  className = "h-6 w-6",
+  state,
+}: {
+  className?: string;
+  state?: "settle" | "focusing";
+}) {
+  const motion = state === "focusing" ? "lens-focusing" : state === "settle" ? "lens-settle" : "";
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="8" className="fill-indigo-600" />
-      <path
-        d="M9 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-5 4v-4H9a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"
-        fill="#fff"
-      />
+    <svg viewBox="0 0 24 24" className={`${className} ${motion}`} aria-hidden="true">
+      <circle className="lens-ring" cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle className="lens-dot" cx="14.5" cy="9.5" r="3" fill="var(--color-marigold)" />
     </svg>
   );
 }
 
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <BrandMark />
-      <div className="leading-tight">
-        <div className="font-semibold text-slate-900">Virallens Assist</div>
-        <div className="text-xs text-slate-500">AI customer support</div>
-      </div>
+    <div className="flex items-center gap-2 text-ink">
+      <BrandMark className="h-5 w-5 shrink-0" />
+      {!compact && (
+        <span className="font-serif text-[1.05rem] font-medium tracking-tight">
+          Virallens <span className="text-accent">Assist</span>
+        </span>
+      )}
     </div>
   );
 }

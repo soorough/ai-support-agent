@@ -28,16 +28,16 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Log in to chat with Virallens Assist">
+    <AuthLayout title="Welcome back" subtitle="Log in to pick up where you left off.">
       <form onSubmit={onSubmit} className="space-y-4">
         <FormError message={error} />
-        <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+        <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" placeholder="you@company.com" />
         <Field label="Password" type="password" value={password} onChange={setPassword} autoComplete="current-password" />
         <SubmitButton loading={loading}>Log in</SubmitButton>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-500">
+      <p className="mt-5 text-center text-[13.5px] text-muted">
         New here?{" "}
-        <Link to="/signup" className="font-medium text-indigo-600 hover:underline">
+        <Link to="/signup" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
           Create an account
         </Link>
       </p>

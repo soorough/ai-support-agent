@@ -1,4 +1,5 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowUp } from "lucide-react";
 
 const MAX_LENGTH = 4000;
 
@@ -7,9 +8,11 @@ interface Props {
   onChange: (value: string) => void;
   onSend: () => void;
   disabled: boolean;
+  placeholder?: string;
+  autoFocus?: boolean;
 }
 
-export function Composer({ value, onChange, onSend, disabled }: Props) {
+export function Composer({ value, onChange, onSend, disabled, placeholder, autoFocus = true }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
   // Grow with content, up to a limit.
@@ -17,14 +20,15 @@ export function Composer({ value, onChange, onSend, disabled }: Props) {
     const el = ref.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 240)}px`;
   }, [value]);
 
   useEffect(() => {
-    if (!disabled) ref.current?.focus();
-  }, [disabled]);
+    if (!disabled && autoFocus) ref.current?.focus();
+  }, [disabled, autoFocus]);
 
-  const canSend = !disabled && value.trim().length > 0 && value.length <= MAX_LENGTH;
+  const tooLong = value.length > MAX_LENGTH;
+  const canSend = !disabled && value.trim().length > 0 && !tooLong;
 
   function submit(e?: FormEvent) {
     e?.preventDefault();
@@ -39,7 +43,11 @@ export function Composer({ value, onChange, onSend, disabled }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="relative">
+    <form
+      onSubmit={submit}
+      onClick={() => ref.current?.focus()}
+      className="cursor-text rounded-2xl border border-line bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03),0_6px_24px_-8px_rgba(60,50,30,0.12)] transition focus-within:border-line-strong"
+    >
       <label htmlFor="composer" className="sr-only">
         Message
       </label>
@@ -50,26 +58,21 @@ export function Composer({ value, onChange, onSend, disabled }: Props) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onKeyDown}
-        placeholder="Ask about services, pricing, onboarding, billing…"
-        className="block w-full resize-none rounded-2xl border border-slate-300 bg-white py-3 pr-14 pl-4 text-[15px] shadow-sm outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+        placeholder={placeholder ?? "How can we help?"}
+        className="block max-h-60 w-full resize-none bg-transparent px-4 pt-4 pb-1 text-[15.5px] leading-relaxed text-ink outline-none placeholder:text-faint focus-visible:outline-none"
       />
-      <button
-        type="submit"
-        disabled={!canSend}
-        aria-label="Send message"
-        className="absolute right-2 bottom-2 flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-      >
-        <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth={2.2}>
-          <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <div className="mt-1.5 flex justify-between px-1 text-[11px] text-slate-400">
-        <span className="hidden sm:inline">Enter to send · Shift + Enter for a new line</span>
-        {value.length > MAX_LENGTH * 0.8 && (
-          <span className={value.length > MAX_LENGTH ? "text-red-500" : ""}>
-            {value.length}/{MAX_LENGTH}
-          </span>
-        )}
+      <div className="flex items-center justify-between gap-3 px-3 pb-3">
+        <span className={`pl-1 text-xs ${tooLong ? "text-danger" : "text-faint"}`}>
+          {value.length > MAX_LENGTH * 0.8 ? `${value.length.toLocaleString()} / ${MAX_LENGTH.toLocaleString()}` : ""}
+        </span>
+        <button
+          type="submit"
+          disabled={!canSend}
+          aria-label="Send message"
+          className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-on-ink transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-25"
+        >
+          <ArrowUp className="h-4 w-4" strokeWidth={2.4} />
+        </button>
       </div>
     </form>
   );

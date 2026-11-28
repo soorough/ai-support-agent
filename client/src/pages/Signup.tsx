@@ -31,11 +31,11 @@ export function SignupPage() {
   }
 
   return (
-    <AuthLayout title="Create your account" subtitle="Get instant answers about Virallens services">
+    <AuthLayout title="Marketing questions, answered" subtitle="Create an account to chat with Virallens Assist.">
       <form onSubmit={onSubmit} className="space-y-4">
         <FormError message={error} />
-        <Field label="Name" type="text" value={name} onChange={setName} autoComplete="name" />
-        <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+        <Field label="Name" type="text" value={name} onChange={setName} autoComplete="name" placeholder="Your name" />
+        <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" placeholder="you@company.com" />
         <Field
           label="Password"
           type="password"
@@ -47,9 +47,9 @@ export function SignupPage() {
         />
         <SubmitButton loading={loading}>Create account</SubmitButton>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-500">
+      <p className="mt-5 text-center text-[13.5px] text-muted">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-indigo-600 hover:underline">
+        <Link to="/login" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
           Log in
         </Link>
       </p>

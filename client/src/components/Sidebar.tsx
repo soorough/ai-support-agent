@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { LogOut, PanelLeftClose, SquarePen, Trash2 } from "lucide-react";
 import type { Conversation, User } from "../api/types";
 import { Brand } from "./Brand";
-import { Disclaimer } from "./Disclaimer";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface Props {
   user: User;
@@ -13,23 +14,37 @@ interface Props {
   onDelete: (id: string) => Promise<void>;
   onLogout: () => void;
   onNavigate: () => void;
+  onCollapse: () => void;
 }
 
-function relativeDay(iso: string) {
+function groupLabel(iso: string) {
   const date = new Date(iso);
-  const days = Math.floor((Date.now() - date.getTime()) / 86_400_000);
-  if (days < 1 && new Date().getDate() === date.getDate()) return "Today";
-  if (days < 2) return "Yesterday";
-  if (days < 7) return "Previous 7 days";
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const days = Math.floor((startOfToday.getTime() - date.getTime()) / 86_400_000) + 1;
+  if (date >= startOfToday) return "Today";
+  if (days <= 1) return "Yesterday";
+  if (days <= 7) return "Previous 7 days";
+  if (days <= 30) return "Previous 30 days";
   return "Older";
 }
 
-export function Sidebar({ user, conversations, loading, activeId, onNewChat, onDelete, onLogout, onNavigate }: Props) {
+export function Sidebar({
+  user,
+  conversations,
+  loading,
+  activeId,
+  onNewChat,
+  onDelete,
+  onLogout,
+  onNavigate,
+  onCollapse,
+}: Props) {
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const groups = conversations.reduce<{ label: string; items: Conversation[] }[]>((acc, c) => {
-    const label = relativeDay(c.updatedAt);
+    const label = groupLabel(c.updatedAt);
     const group = acc.find((g) => g.label === label);
     if (group) group.items.push(c);
     else acc.push({ label, items: [c] });
@@ -47,56 +62,66 @@ export function Sidebar({ user, conversations, loading, activeId, onNewChat, onD
   }
 
   return (
-    <div className="flex h-full flex-col bg-white">
-      <div className="border-b border-slate-200 p-4">
+    <div className="flex h-full flex-col bg-sidebar">
+      <div className="flex h-14 items-center justify-between px-4">
         <Brand />
         <button
-          onClick={onNewChat}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
+          onClick={onCollapse}
+          className="rounded-lg p-1.5 text-muted transition hover:bg-hover hover:text-ink"
+          aria-label="Close sidebar"
+          title="Close sidebar"
         >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5}>
-            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-          </svg>
+          <PanelLeftClose className="h-[18px] w-[18px]" />
+        </button>
+      </div>
+
+      <div className="px-2.5 pt-1 pb-3">
+        <button
+          onClick={onNewChat}
+          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-ink transition hover:bg-hover"
+        >
+          <SquarePen className="h-4 w-4 text-accent" />
           New chat
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Past conversations">
+      <nav className="flex-1 overflow-y-auto px-2.5 pb-4" aria-label="Past conversations">
         {loading && (
-          <div className="space-y-2 px-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-9 animate-pulse rounded-lg bg-slate-100" />
+          <div className="space-y-1.5 px-1 pt-2">
+            {[80, 65, 72, 55].map((w) => (
+              <div key={w} className="h-7 animate-pulse rounded-md bg-hover" style={{ width: `${w}%` }} />
             ))}
           </div>
         )}
         {!loading && conversations.length === 0 && (
-          <p className="px-3 py-6 text-center text-sm text-slate-400">
-            No conversations yet. Ask your first question to get started.
+          <p className="px-2.5 pt-2 text-[13px] leading-relaxed text-muted">
+            Your conversations will appear here.
           </p>
         )}
         {groups.map((group) => (
-          <div key={group.label} className="mb-3">
-            <div className="px-3 pb-1 text-[11px] font-medium tracking-wide text-slate-400 uppercase">
-              {group.label}
-            </div>
-            <ul className="space-y-0.5">
+          <section key={group.label} className="mb-4">
+            <h3 className="px-2.5 pb-1 text-xs font-medium text-muted">{group.label}</h3>
+            <ul>
               {group.items.map((c) => {
                 const active = c.id === activeId;
                 if (confirmId === c.id) {
                   return (
-                    <li key={c.id} className="flex items-center justify-between gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm">
-                      <span className="text-red-700">Delete this chat?</span>
+                    <li
+                      key={c.id}
+                      className="flex items-center justify-between gap-2 rounded-lg bg-danger-soft px-2.5 py-1.5 text-[13px]"
+                    >
+                      <span className="text-danger">Delete chat?</span>
                       <span className="flex gap-1">
                         <button
                           onClick={() => confirmDelete(c.id)}
                           disabled={deletingId === c.id}
-                          className="rounded-md bg-red-600 px-2 py-0.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-60"
+                          className="rounded-md bg-danger px-2 py-0.5 text-xs font-medium text-white disabled:opacity-60"
                         >
-                          {deletingId === c.id ? "…" : "Delete"}
+                          {deletingId === c.id ? "Deleting…" : "Delete"}
                         </button>
                         <button
                           onClick={() => setConfirmId(null)}
-                          className="rounded-md px-2 py-0.5 text-xs text-slate-600 hover:bg-white"
+                          className="rounded-md px-2 py-0.5 text-xs text-muted hover:text-ink"
                         >
                           Cancel
                         </button>
@@ -110,51 +135,47 @@ export function Sidebar({ user, conversations, loading, activeId, onNewChat, onD
                       to={`/chat/${c.id}`}
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
-                      className={`block truncate rounded-lg py-2 pr-9 pl-3 text-sm transition ${
-                        active ? "bg-indigo-50 font-medium text-indigo-700" : "text-slate-700 hover:bg-slate-100"
-                      }`}
                       title={c.title}
+                      className={`block truncate rounded-lg py-1.5 pr-8 pl-2.5 text-[13.5px] transition ${
+                        active ? "bg-hover text-ink" : "text-ink-soft hover:bg-hover/70"
+                      }`}
                     >
                       {c.title}
                     </Link>
                     <button
                       onClick={() => setConfirmId(c.id)}
                       aria-label={`Delete conversation "${c.title}"`}
-                      className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-md p-1.5 text-slate-400 opacity-100 transition hover:bg-white hover:text-red-600 focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                      className="absolute top-1/2 right-1 -translate-y-1/2 rounded-md p-1 text-faint transition hover:text-danger focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                     >
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2}>
-                        <path
-                          d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </li>
                 );
               })}
             </ul>
-          </div>
+          </section>
         ))}
       </nav>
 
-      <div className="border-t border-slate-200 p-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-700">
-            {user.name.charAt(0).toUpperCase()}
+      <div className="border-t border-line p-2.5">
+        <div className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-sm text-on-ink">
+            {user.name.trim().charAt(0).toUpperCase()}
           </div>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-medium">{user.name}</div>
-            <div className="truncate text-xs text-slate-500">{user.email}</div>
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="truncate text-[13.5px] font-medium text-ink">{user.name}</div>
+            <div className="truncate text-xs text-muted">{user.email}</div>
           </div>
+          <ThemeToggle />
           <button
             onClick={onLogout}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50"
+            className="rounded-lg p-1.5 text-muted transition hover:bg-hover hover:text-ink"
+            aria-label="Log out"
+            title="Log out"
           >
-            Log out
+            <LogOut className="h-4 w-4" />
           </button>
         </div>
-        <Disclaimer className="mt-3" />
       </div>
     </div>
   );

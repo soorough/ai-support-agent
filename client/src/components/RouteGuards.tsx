@@ -4,8 +4,8 @@ import { BrandMark } from "./Brand";
 
 function FullPageSpinner() {
   return (
-    <div className="flex h-full items-center justify-center">
-      <BrandMark className="h-10 w-10 animate-pulse" />
+    <div className="flex h-full items-center justify-center text-ink">
+      <BrandMark className="h-8 w-8 animate-pulse" />
     </div>
   );
 }
