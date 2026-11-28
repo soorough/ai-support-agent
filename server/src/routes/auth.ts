@@ -1,5 +1,5 @@
 import { Router } from "express";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { z } from "zod";
 import type { AppConfig } from "../config.js";
 import { UserModel, toPublicUser } from "../models/User.js";
@@ -8,7 +8,8 @@ import { clearAuthCookie, requireAuth, setAuthCookie } from "../middleware/auth.
 import { authLimiter } from "../middleware/rateLimit.js";
 
 const BCRYPT_ROUNDS = 10;
-// Compared against when the email doesn't exist, so login timing doesn't reveal which emails are registered.
+// Native bcrypt hashes on libuv's thread pool, so logins don't block other requests.
+// DUMMY_HASH is compared against when the email doesn't exist, so login timing doesn't reveal which emails are registered.
 const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", BCRYPT_ROUNDS);
 
 const email = z.email({ error: "Please enter a valid email address" }).trim().toLowerCase();
