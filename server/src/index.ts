@@ -12,7 +12,7 @@ async function main() {
     ? createOpenRouterClient({ ...config.openRouter, apiKey: config.openRouter.apiKey })
     : createDemoClient();
   if (!config.openRouter.apiKey) {
-    console.warn("[ai] OPENROUTER_API_KEY is not set — running in demo mode with canned replies.");
+    console.warn("[ai] OPENROUTER_API_KEY is not set — using the offline FAQ assistant. Add a key to enable the real model.");
   } else {
     console.log(`[ai] OpenRouter models: ${config.openRouter.models.join(", ")}`);
   }
