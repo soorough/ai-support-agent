@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { Brand } from "./Brand";
 import { Disclaimer } from "./Disclaimer";
 import { ThemeToggle } from "./ThemeToggle";
@@ -46,22 +47,41 @@ export function Field(props: {
   placeholder?: string;
 }) {
   const id = props.label.toLowerCase().replace(/\s+/g, "-");
+  const isPassword = props.type === "password";
+  const [visible, setVisible] = useState(false);
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-ink-soft">
         {props.label}
       </label>
-      <input
-        id={id}
-        type={props.type}
-        value={props.value}
-        onChange={(e) => props.onChange(e.target.value)}
-        autoComplete={props.autoComplete}
-        minLength={props.minLength}
-        placeholder={props.placeholder}
-        required
-        className="block w-full rounded-xl border border-line bg-card px-3.5 py-3 text-[15px] text-ink shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition outline-none placeholder:text-faint focus:border-accent/60 focus:ring-4 focus:ring-accent/10 focus-visible:outline-none"
-      />
+      <div className="relative">
+        <input
+          id={id}
+          type={isPassword && visible ? "text" : props.type}
+          value={props.value}
+          onChange={(e) => props.onChange(e.target.value)}
+          autoComplete={props.autoComplete}
+          minLength={props.minLength}
+          placeholder={props.placeholder}
+          required
+          className={`block w-full rounded-xl border border-line bg-card px-3.5 py-3 text-[15px] text-ink shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition outline-none placeholder:text-faint focus:border-accent/60 focus:ring-4 focus:ring-accent/10 focus-visible:outline-none ${
+            isPassword ? "pr-11" : ""
+          }`}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setVisible((v) => !v)}
+            aria-label={visible ? "Hide password" : "Show password"}
+            aria-pressed={visible}
+            aria-controls={id}
+            title={visible ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-faint transition hover:bg-hover hover:text-ink"
+          >
+            {visible ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
+          </button>
+        )}
+      </div>
       {props.hint && <p className="mt-1.5 text-xs text-faint">{props.hint}</p>}
     </div>
   );
