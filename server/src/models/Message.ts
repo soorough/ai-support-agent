@@ -10,7 +10,9 @@ const messageSchema = new Schema(
   { timestamps: true },
 );
 
-messageSchema.index({ conversationId: 1, createdAt: 1 });
+// Matches the (createdAt, _id) sort used for history and the recent-messages window,
+// so MongoDB walks the index instead of sorting a whole conversation in memory.
+messageSchema.index({ conversationId: 1, createdAt: 1, _id: 1 });
 
 export type Message = InferSchemaType<typeof messageSchema>;
 export type MessageDoc = HydratedDocument<Message>;
