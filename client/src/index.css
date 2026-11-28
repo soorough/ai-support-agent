@@ -256,3 +256,87 @@
     background: none;
   }
 }
+
+/* ---------- Auth illustration ---------- */
+.auth-panel {
+  background:
+    radial-gradient(120% 80% at 0% 0%, #1f7a72 0%, transparent 55%),
+    linear-gradient(160deg, #15524d 0%, #0f3a37 55%, #0b2a28 100%);
+}
+@keyframes auth-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.auth-orbit {
+  animation: auth-orbit 60s linear infinite;
+}
+/* keeps the orbiting icons upright */
+.auth-counter-orbit {
+  animation: auth-orbit 60s linear infinite reverse;
+}
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.auth-float {
+  animation: auth-float 6s ease-in-out infinite;
+}
+.auth-float-delayed {
+  animation: auth-float 6s ease-in-out 1.5s infinite;
+}
+@keyframes auth-focal {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6px, 5px);
+  }
+}
+.auth-focal {
+  animation: auth-focal 7s ease-in-out infinite;
+}
+@keyframes auth-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.auth-ping {
+  transform-origin: 214px 166px;
+  animation: auth-ping 3s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-orbit,
+  .auth-counter-orbit,
+  .auth-float,
+  .auth-float-delayed,
+  .auth-focal,
+  .auth-ping {
+    animation: none;
+  }
+}
+/* Keep the illustration clear of the tagline on shorter screens. */
+.auth-stage {
+  transform-origin: center;
+}
+@media (max-height: 820px) {
+  .auth-stage {
+    transform: scale(0.82);
+  }
+}
+@media (max-height: 700px) {
+  .auth-stage {
+    transform: scale(0.68);
+  }
+}
