@@ -19,6 +19,11 @@ export interface AppConfig {
   jwtExpiresInSeconds: number;
   cookieSecure: boolean;
   trustProxy: number;
+  /**
+   * Header holding the real client IP when a proxy doesn't set X-Forwarded-For
+   * (e.g. Vercel rewrites send it as x-vercel-forwarded-for). Used for per-IP rate limits.
+   */
+  clientIpHeader: string | undefined;
   logRequests: boolean;
   rateLimits: {
     auth: RateLimitConfig;
@@ -43,7 +48,7 @@ const DEFAULT_MODELS = [
 
 const SEVEN_DAYS = 7 * 24 * 60 * 60;
 
-const profiles: Record<Environment, Omit<AppConfig, "env" | "openRouter">> = {
+const profiles: Record<Environment, Omit<AppConfig, "env" | "openRouter" | "clientIpHeader">> = {
   development: {
     port: 4000,
     mongoUri: "mongodb://localhost:27017/virallens-assist",
@@ -101,6 +106,7 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(1).optional(),
   COOKIE_SECURE: optionalBool,
   TRUST_PROXY: optionalInt,
+  CLIENT_IP_HEADER: z.string().min(1).optional(),
   OPENROUTER_API_KEY: z.string().min(1).optional(),
   OPENROUTER_MODEL: z.string().min(1).optional(),
   APP_URL: z.string().min(1).optional(),
@@ -124,6 +130,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     jwtSecret: env.JWT_SECRET ?? base.jwtSecret,
     cookieSecure: env.COOKIE_SECURE ?? base.cookieSecure,
     trustProxy: env.TRUST_PROXY ?? base.trustProxy,
+    clientIpHeader: env.CLIENT_IP_HEADER?.toLowerCase(),
     rateLimits: {
       auth: { ...base.rateLimits.auth, max: env.AUTH_RATE_LIMIT_MAX ?? base.rateLimits.auth.max },
       chat: { ...base.rateLimits.chat, max: env.CHAT_RATE_LIMIT_MAX ?? base.rateLimits.chat.max },

@@ -29,7 +29,7 @@ const loginSchema = z.object({
 
 export function authRouter(config: AppConfig) {
   const router = Router();
-  const limiter = authLimiter(config.rateLimits.auth);
+  const limiter = authLimiter(config.rateLimits.auth, config.clientIpHeader);
 
   router.post("/signup", limiter, async (req, res) => {
     const input = signupSchema.parse(req.body);

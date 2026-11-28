@@ -39,7 +39,7 @@ export function chatRouter(config: AppConfig, ai: AiClient) {
   const router = Router();
   router.use(requireAuth(config));
 
-  router.post("/send", chatLimiter(config.rateLimits.chat), async (req, res) => {
+  router.post("/send", chatLimiter(config.rateLimits.chat, config.clientIpHeader), async (req, res) => {
     const userId = req.userId!;
     const { message, conversationId } = sendSchema.parse(req.body);
 

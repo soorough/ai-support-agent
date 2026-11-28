@@ -145,6 +145,25 @@ describe("auth", () => {
     expect(third.status).toBe(429);
     expect(third.body.error).toMatch(/too many/i);
   });
+
+  it("rate-limits by a configured client IP header", async () => {
+    const strict = loadConfig({
+      NODE_ENV: "test",
+      AUTH_RATE_LIMIT_MAX: "1",
+      CLIENT_IP_HEADER: "X-Vercel-Forwarded-For",
+    });
+    const limited = createApp({ config: strict, ai: fakeAi.client });
+    const attempt = (ip: string) =>
+      request(limited)
+        .post("/auth/login")
+        .set("x-vercel-forwarded-for", ip)
+        .send({ email: "x@example.com", password: "nope" });
+
+    expect((await attempt("203.0.113.1")).status).toBe(401);
+    expect((await attempt("203.0.113.1")).status).toBe(429);
+    // A different client behind the same proxy has its own budget.
+    expect((await attempt("203.0.113.2")).status).toBe(401);
+  });
 });
 
 describe("protected routes", () => {
