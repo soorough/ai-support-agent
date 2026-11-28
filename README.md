@@ -2,7 +2,7 @@
 
 A full-stack AI customer support chat app, built as a take-home challenge for **Virallens**. Users sign up, chat with an AI support assistant that knows about a digital marketing agency's services, and come back to their past conversations later.
 
-> **Live demo:** _coming soon_
+> **Live demo:** https://virallens-assist.vercel.app  ·  **API:** https://api-production-e473c0fe.up.railway.app/health
 >
 > Take-home demo built for Virallens. Not an official Virallens product. The knowledge base (pricing, policies) is **sample content** written for this demo.
 
@@ -23,7 +23,7 @@ A full-stack AI customer support chat app, built as a take-home challenge for **
 **Extras**
 - Automatic fallback across several free models when one is rate-limited.
 - **Demo mode**: if no API key is set, the app still runs and replies with a canned message.
-- 21 API tests (Vitest + Supertest + in-memory MongoDB).
+- 22 API tests (Vitest + Supertest + in-memory MongoDB).
 - Responsive layout with a slide-over sidebar on mobile.
 
 ## Tech stack
@@ -32,7 +32,7 @@ A full-stack AI customer support chat app, built as a take-home challenge for **
 | --- | --- |
 | Frontend | React 19, Vite, TypeScript, Tailwind CSS v4, React Router, Axios |
 | Backend | Node.js, Express 5, TypeScript, Mongoose, Zod |
-| Database | MongoDB (local container in Docker, MongoDB Atlas in production) |
+| Database | MongoDB (local container in Docker; Railway MongoDB in the live demo, Atlas works the same via `MONGODB_URI`) |
 | Auth | JWT in an httpOnly cookie + bcrypt |
 | AI | OpenRouter (free models, e.g. Gemma 4 / Nemotron) |
 | Hosting | Vercel (client) + Railway (API) |
@@ -98,6 +98,7 @@ Need a quick local MongoDB? Run `docker run -d -p 27017:27017 mongo:7`.
 | `APP_URL` | | Public frontend URL (sent to OpenRouter as the referer) |
 | `COOKIE_SECURE` | | Override the cookie `Secure` flag (default `true` in production) |
 | `TRUST_PROXY` | | Number of trusted proxy hops, so rate limiting sees the real client IP |
+| `CLIENT_IP_HEADER` | | Header carrying the real client IP when a proxy doesn't set `X-Forwarded-For` (`x-vercel-forwarded-for` behind Vercel rewrites) |
 | `AUTH_RATE_LIMIT_MAX` / `CHAT_RATE_LIMIT_MAX` | | Override rate limits |
 
 ### `client/.env`
@@ -174,12 +175,23 @@ In Docker and on Vercel, the browser calls these under `/api/*` on the same orig
 
 ## Deployment
 
-**API → Railway**
-1. Create a Railway service with `server/` as its root directory (it builds `server/Dockerfile`).
-2. Set `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET`, `OPENROUTER_API_KEY`, `APP_URL=<vercel url>` and `TRUST_PROXY=2`.
+The live demo runs as **Vercel (client) → Railway (API + MongoDB)**:
 
-**Database → MongoDB Atlas**: a free M0 cluster. Allow network access from `0.0.0.0/0`, because Railway has no fixed IPs.
+```
+browser ──► virallens-assist.vercel.app ──/api/*──► Railway "api" service ──► Railway MongoDB
+            (static SPA + rewrite)                 (server/Dockerfile)
+```
 
-**Client → Vercel**
+**API on Railway**
+1. Create a project with a **MongoDB** service and an **api** service whose root directory is `server/` (it builds `server/Dockerfile`).
+2. Set these variables on the api service:
+   `NODE_ENV=production`, `MONGODB_URI=${{MongoDB.MONGO_URL}}`, `JWT_SECRET`, `OPENROUTER_API_KEY`, `TRUST_PROXY=2`, `CLIENT_IP_HEADER=x-vercel-forwarded-for`.
+3. Generate a public domain.
+
+To use **MongoDB Atlas** instead, create a free M0 cluster, allow `0.0.0.0/0`, and set `MONGODB_URI` to the Atlas connection string.
+
+**Client on Vercel**
 1. Import the repo with `client/` as the root directory (Vite preset).
-2. In `client/vercel.json`, point the `/api/:path*` rewrite at the Railway URL.
+2. `client/vercel.json` forwards `/api/:path*` to the Railway API, so the browser only ever talks to one origin and the auth cookie stays first-party.
+
+**Known trade-off:** the per-IP auth rate limit trusts `x-vercel-forwarded-for`. Someone calling the Railway URL directly could forge that header to get around the per-IP limit. Chat limits are per user and unaffected. A production setup would lock the API to only accept traffic from the frontend.
