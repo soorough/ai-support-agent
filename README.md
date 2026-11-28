@@ -22,9 +22,9 @@ A full-stack AI customer support chat app, built as a take-home challenge for **
 
 **Extras**
 - Automatic fallback across several free models when one is rate-limited.
-- **Demo mode**: if no API key is set, the app still runs and replies with a canned message.
-- 30 tests (Vitest + Supertest + in-memory MongoDB), a **stress test** and an **AI quality eval**. See [Testing, stress test and eval](#testing-stress-test-and-eval).
-- Responsive layout with a slide-over sidebar on mobile.
+- **Offline assistant**: with no API key, the app still runs. It answers common questions (pricing, services, onboarding, refunds, billing, reports) from the knowledge base and hands everything else to the team, in character.
+- 38 tests (Vitest + Supertest + in-memory MongoDB), a **stress test** and an **AI quality eval**. See [Testing, stress test and eval](#testing-stress-test-and-eval).
+- **Calm, editorial UI**: warm palette with a teal accent, serif replies that stream in word by word, a shimmering "Thinking…" state with an animated lens logo, a time-of-day greeting, a collapsible sidebar, light/dark/system themes and a mobile slide-over.
 
 ## Tech stack
 
@@ -43,7 +43,7 @@ A full-stack AI customer support chat app, built as a take-home challenge for **
 git clone https://github.com/soorough/ai-support-agent.git
 cd ai-support-agent
 
-# Optional: add your OpenRouter key for real AI replies (otherwise it runs in demo mode)
+# Optional: add your OpenRouter key for real AI replies (otherwise the offline FAQ assistant answers)
 cp server/.env.example server/.env   # then set OPENROUTER_API_KEY
 
 docker compose up --build
@@ -95,7 +95,7 @@ Need a quick local MongoDB? Run `docker run -d -p 27017:27017 mongo:7`.
 | `PORT` | | Default `4000` |
 | `MONGODB_URI` | prod | MongoDB connection string |
 | `JWT_SECRET` | prod | Secret for signing JWTs (`openssl rand -hex 32`) |
-| `OPENROUTER_API_KEY` | | OpenRouter key. If unset, the server runs in demo mode. |
+| `OPENROUTER_API_KEY` | | OpenRouter key. If unset, the offline FAQ assistant answers instead. |
 | `OPENROUTER_MODEL` | | Comma-separated models, tried in order |
 | `APP_URL` | | Public frontend URL (sent to OpenRouter as the referer) |
 | `COOKIE_SECURE` | | Override the cookie `Secure` flag (default `true` in production) |
@@ -142,7 +142,7 @@ In Docker and on Vercel, the browser calls these under `/api/*` on the same orig
 
 | Layer | What it checks | Result |
 | --- | --- | --- |
-| **Tests** (`npm test`) | 22 API tests (auth, protected routes, rate limits, chat, history window, AI failure, deletion, cross-user isolation) plus 8 tests for the OpenRouter fallback, retry, truncation and daily-quota handling | 30/30 passing |
+| **Tests** (`npm test`) | 22 API tests (auth, protected routes, rate limits, chat, history window, AI failure, deletion, cross-user isolation) plus 8 tests for the OpenRouter fallback, retry, truncation and daily-quota handling, and 8 for the offline assistant | 38/38 passing |
 | **Stress test** ([`server/loadtest`](server/loadtest/README.md)) | Throughput and latency per endpoint, server responsiveness during bcrypt load, 100 concurrent user journeys with leak checks, rate-limiter accuracy | `/chat/send` 2,932 req/s at p50 16 ms; 0 errors; 0 cross-user leaks |
 | **Eval** ([`server/evals`](server/evals/README.md)) | 28 graded support conversations: knowledge accuracy, escalation, guardrails (guarantees, off-topic, prompt injection), multi-turn context, Hindi, conciseness | 27/28 on run 1 once the grader was fixed; 12/12 on run 2 before the free daily quota ran out |
 
