@@ -19,3 +19,11 @@ export class AiUnavailableError extends Error {
     this.name = "AiUnavailableError";
   }
 }
+
+/** The account's daily free-model quota is used up; retrying other free models won't help. */
+export class AiQuotaExceededError extends AiUnavailableError {
+  constructor() {
+    super("The assistant has reached today's usage limit. Please try again later.");
+    this.name = "AiQuotaExceededError";
+  }
+}
